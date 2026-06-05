@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | FarmConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #388E3C;
+            --light-green: #C8E6C9;
+            --earth-brown: #8D6E63;
+            --light-brown: #D7CCC8;
+            --text-dark: #2E2E2E;
+            --text-light: #666;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --success-green: #28a745;
+            --warning-orange: #fd7e14;
+            --error-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-green);
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-green);
+        }
+
+        .page-title {
+            font-family: 'Roboto Slab', serif;
+            color: var(--dark-green);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title i {
+            font-size: 1.8rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.3);
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .no-orders i {
+            font-size: 3rem;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .orders-table thead {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .orders-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-green);
+            vertical-align: middle;
+        }
+
+        .orders-table tbody tr:nth-child(even) {
+            background-color: var(--off-white);
+        }
+
+        .orders-table tbody tr:hover {
+            background-color: var(--light-green);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: rgba(253, 126, 20, 0.1);
+            color: var(--warning-orange);
+            border: 1px solid var(--warning-orange);
+        }
+
+        .status-completed {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-green);
+            border: 1px solid var(--success-green);
+        }
+
+        .status-cancelled {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--error-red);
+            border: 1px solid var(--error-red);
+        }
+
+        .status-shipped {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+            border: 1px solid #0d6efd;
+        }
+
+        .payment-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .payment-paid {
+            color: var(--success-green);
+        }
+
+        .payment-pending {
+            color: var(--warning-orange);
+        }
+
+        .payment-failed {
+            color: var(--error-red);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--light-green);
+        }
+
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .customer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-green);
+            font-weight: 600;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .action-btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .action-btn-primary:hover {
+            background-color: var(--dark-green);
+        }
+
+        #google_translate_element {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 9999;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .orders-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Translate Dropdown -->
+    <div id="google_translate_element"></div>
+  
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-clipboard-list"></i> My Orders
+            </h1>
+            <a href="/farmers/dashboard" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <% if (orders.length === 0) { %>
+            <div class="no-orders">
+                <i class="fas fa-clipboard"></i>
+                <p>No orders available yet. Your products will appear here when customers place orders.</p>
+            </div>
+        <% } else { %>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Customer</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(order => { %>
+                        <tr>
+                            <td>#<%= order.id %></td>
+                            <td>
+                                <div class="product-info">
+                                    <img src="<%= order.product_image || 'https://cdn-icons-png.flaticon.com/512/2329/2329865.png' %>" 
+                                         alt="<%= order.product_name %>" class="product-image">
+                                    <span><%= order.product_name %></span>
+                                </div>
+                            </td>
+                            <td><%= order.quantity %> kg</td>
+                            <td class="price">₹<%= parseFloat(order.total_price).toFixed(2) %></td>
+                            <td>
+                                <span class="status-badge status-<%= order.status.toLowerCase() %>">
+                                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1).toLowerCase() %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="payment-status payment-<%= order.payment_status.toLowerCase() %>">
+                                    <i class="fas <%= order.payment_status === 'paid' ? 'fa-check-circle' : 
+                                                     order.payment_status === 'pending' ? 'fa-clock' : 
+                                                     'fa-times-circle' %>"></i>
+                                    <%= order.payment_status.charAt(0).toUpperCase() + order.payment_status.slice(1).toLowerCase() %>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="customer-info">
+                                    <div class="customer-avatar">
+                                        <%= order.customer_name.charAt(0).toUpperCase() %>
+                                    </div>
+                                    <span><%= order.customer_name %></span>
+                                </div>
+                            </td>
+                            <td>
+                                <% if (order.status.toLowerCase() === 'pending') { %>
+                                    <button class="action-btn action-btn-primary">
+                                        <i class="fas fa-truck"></i> Ship
+                                    </button>
+                                <% } else if (order.status.toLowerCase() === 'shipped') { %>
+                                    <button class="action-btn action-btn-primary" disabled>
+                                        Shipped
+                                    </button>
+                                <% } else { %>
+                                    <button class="action-btn" disabled>
+                                        <%= order.status.charAt(0).toUpperCase() + order.status.slice(1).toLowerCase() %>
+                                    </button>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

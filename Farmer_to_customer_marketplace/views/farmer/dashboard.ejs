@@ -1,0 +1,440 @@
+<style>
+    /* Global Enhancements */
+    :root {
+      --primary-green: #28a745;
+      --secondary-green: #5cb85c;
+      --light-green: #d4edda;
+      --dark-green: #218838;
+      --accent-gold: #ffc107;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    /* Sidebar Enhancements */
+    .sidebar {
+      background: linear-gradient(180deg, var(--primary-green), #34ce57);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      min-height: 100vh;
+      transition: all 0.3s;
+    }
+    
+    .sidebar h4 {
+      color: white;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 15px;
+    }
+    
+    .nav-item {
+      margin-bottom: 5px;
+      transition: all 0.2s;
+    }
+    
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8) !important;
+      border-radius: 5px;
+      padding: 10px 15px !important;
+      transition: all 0.3s;
+    }
+    
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white !important;
+      transform: translateX(5px);
+    }
+    
+    .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: white !important;
+      font-weight: 500;
+    }
+    
+    .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    /* Main Content Area */
+    main {
+      padding-top: 20px;
+      background-color: #f8f9fa;
+    }
+    
+    /* Header Enhancements */
+    .d-flex h2 {
+      font-weight: 700;
+      color: var(--dark-green);
+      position: relative;
+      display: inline-block;
+    }
+    
+    .d-flex h2::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--accent-gold);
+    }
+    
+    /* Card Enhancements */
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header {
+      font-weight: 600;
+      border-bottom: none;
+    }
+    
+    /* Stats Cards */
+    .card.text-white {
+      border-left: 5px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .card.text-white h5 {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    .card.text-white h3 {
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    
+    /* Table Enhancements */
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .table thead th {
+      background-color: var(--primary-green);
+      color: white;
+      border: none;
+    }
+    
+    .table tbody tr {
+      transition: all 0.2s;
+    }
+    
+    .table tbody tr:hover {
+      background-color: var(--light-green);
+    }
+    
+    /* Account Dropdown */
+    .dropdown-toggle {
+      background-color: var(--primary-green);
+      border: none;
+      border-radius: 50px;
+      padding: 8px 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .dropdown-toggle:hover {
+      background-color: var(--dark-green);
+    }
+    
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+    }
+    
+    .dropdown-item {
+      padding: 8px 15px;
+      transition: all 0.2s;
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--light-green);
+      color: var(--dark-green);
+    }
+    
+    /* Animation for Stats Cards */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .col-md-3:nth-child(1) .card { animation: fadeIn 0.5s ease-out; }
+    .col-md-3:nth-child(2) .card { animation: fadeIn 0.7s ease-out; }
+    .col-md-3:nth-child(3) .card { animation: fadeIn 0.9s ease-out; }
+    .col-md-3:nth-child(4) .card { animation: fadeIn 1.1s ease-out; }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .sidebar {
+        min-height: auto;
+        margin-bottom: 20px;
+      }
+      
+      .nav-link {
+        padding: 8px 10px !important;
+      }
+      
+      .card {
+        margin-bottom: 15px;
+      }
+    }
+    
+    /* No Data Message */
+    .card-body p {
+      color: #6c757d;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+  
+  <!-- Google Translate Dropdown -->
+  <div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+      <div id="google_translate_element"></div>
+  </div>
+  
+  <%- include("../partials/header") %>
+  
+  <div class="container-fluid">
+      <div class="row">
+          <!-- Sidebar Navigation -->
+          <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+              <div class="position-sticky">
+                  <h4 class="p-3">👨‍🌾 Farmer Panel</h4>
+                  <ul class="nav flex-column">
+                      <li class="nav-item">
+                          <a class="nav-link active" href="/farmers/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/profile"><i class="fas fa-user"></i> My Profile</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/wallet"><i class="fas fa-wallet"></i> Wallet</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/orders"><i class="fas fa-box"></i> My Orders</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/my-products"><i class="fas fa-seedling"></i> My Products</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/sales"><i class="fas fa-chart-line"></i> Sales Analytics</a>
+                      </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="/farmers/support"><i class="fas fa-headset"></i> Support</a>
+                      </li>
+                  </ul>
+              </div>
+          </nav>
+  
+          <!-- Main Content -->
+          <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                  <h2>Dashboard Overview</h2>
+                  <div class="dropdown">
+                      
+                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+                          <li><a class="dropdown-item" href="/farmers/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+                          <li><a class="dropdown-item" href="/farmers/wallet"><i class="fas fa-wallet me-2"></i>Wallet</a></li>
+                          <li><a class="dropdown-item" href="/farmers/orders"><i class="fas fa-box me-2"></i>Orders</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item text-danger" href="/farmers/logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                      </ul>
+                  </div>
+              </div>
+  
+              <!-- Dashboard Stats -->
+              <div class="row mt-4">
+                  <div class="col-md-3">
+                      <div class="card text-white bg-primary mb-3">
+                          <div class="card-body">
+                              <h5>Total Earnings</h5>
+                              <h3>₹10,000</h3>
+                              <i class="fas fa-rupee-sign float-end" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="card text-white bg-success mb-3">
+                          <div class="card-body">
+                              <h5>Orders Received</h5>
+                              <h3>120</h3>
+                              <i class="fas fa-shopping-basket float-end" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="card text-white bg-warning mb-3">
+                          <div class="card-body">
+                              <h5>Active Products</h5>
+                              <h3>35</h3>
+                              <i class="fas fa-seedling float-end" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="card text-white bg-danger mb-3">
+                          <div class="card-body">
+                              <h5>Pending Orders</h5>
+                              <h3>5</h3>
+                              <i class="fas fa-clock float-end" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+  
+              <!-- Top Selling Products -->
+              <div class="row mt-4">
+                  <div class="col-md-12">
+                      <div class="card">
+                          <div class="card-header bg-success text-white">
+                              <div class="d-flex justify-content-between align-items-center">
+                                  <h5 class="mb-0">Top Selling Products</h5>
+                                  
+                              </div>
+                          </div>
+                          <div class="card-body">
+                              <% if (topProducts && topProducts.length > 0) { %>
+                                  <div class="table-responsive">
+                                      <table class="table table-hover">
+                                          <thead>
+                                              <tr>
+                                                  <th>Product Name</th>
+                                                  <th>Total Units Sold</th>
+                                                  <th>Total Revenue (₹)</th>
+                                                  <th>Rating</th>
+                                              </tr>
+                                          </thead>
+                                          <tbody>
+                                              <% topProducts.forEach(product => { %>
+                                                  <tr>
+                                                      <td>
+                                                          <div class="d-flex align-items-center">
+                                                              <img src="<%= product.image || '/images/default-product.png' %>" alt="<%= product.name %>" class="rounded-circle me-3" width="40" height="40">
+                                                              <%= product.name %>
+                                                          </div>
+                                                      </td>
+                                                      <td><%= product.total_sold %></td>
+                                                      <td>₹<%= parseFloat(product.total_revenue).toFixed(2) %></td>
+                                                      <td>
+                                                          <div class="rating">
+                                                              <% for(let i=0; i<5; i++) { %>
+                                                                  <% if(i < Math.floor(product.rating || 4)) { %>
+                                                                      <i class="fas fa-star text-warning"></i>
+                                                                  <% } else { %>
+                                                                      <i class="far fa-star text-warning"></i>
+                                                                  <% } %>
+                                                              <% } %>
+                                                          </div>
+                                                      </td>
+                                                  </tr>
+                                              <% }) %>
+                                          </tbody>
+                                      </table>
+                                  </div>
+                              <% } else { %>
+                                  <div class="text-center py-4">
+                                      <i class="fas fa-seedling fa-3x text-muted mb-3"></i>
+                                      <p class="text-muted">No sales data available yet. Start listing your products to see analytics here.</p>
+                                      <a href="/farmers/my-products" class="btn btn-success">
+                                          <i class="fas fa-plus me-1"></i> Add Products
+                                      </a>
+                                  </div>
+                              <% } %>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+  <!-- Enhanced Floating Chatbot Icon with Animation -->
+  <style>
+      #chatbot-icon {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          width: 70px;
+          height: 70px;
+          background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+          border-radius: 50%;
+          box-shadow: 0 5px 25px rgba(40, 167, 69, 0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 999;
+          cursor: pointer;
+          animation: float 3s ease-in-out infinite, fadeIn 0.5s ease-out;
+          transition: all 0.3s;
+      }
+      
+      #chatbot-icon:hover {
+          transform: scale(1.1) translateY(-5px);
+          box-shadow: 0 8px 30px rgba(40, 167, 69, 0.6);
+      }
+      
+      #chatbot-icon img {
+          width: 40px;
+          height: 40px;
+         
+          transition: transform 0.3s;
+      }
+      
+      #chatbot-icon:hover img {
+          transform: rotate(10deg);
+      }
+      
+      @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+          100% { transform: translateY(0px); }
+      }
+      
+      .activity-badge {
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+  </style>
+  
+  <a href="/chatbot" id="chatbot-icon" title="Need help? Chat with us">
+      <img src="/images/chatbot-icon.jpg" alt="Chatbot">
+  </a>
+  
+  <script>
+      // Ensure dropdown menu works
+      document.addEventListener("DOMContentLoaded", function() {
+          var dropdown = document.querySelector("#accountMenu");
+          if (dropdown) {
+              dropdown.addEventListener("click", function() {
+                  new bootstrap.Dropdown(dropdown).toggle();
+              });
+          }
+      });
+  </script>
+  <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,hi,mr',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+      }
+  </script>
+  
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <%- include("../partials/footer") %>

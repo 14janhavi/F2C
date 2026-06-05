@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMart</title>
+    <link rel="stylesheet" href="/styles.css">
+   <!-- Recommended: load via latest CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+    }
+    body {
+      top: 0px !important; 
+    }
+  </style>
+  
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>🌾 Agro Mart</h1>
+        <ul>
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/farmers/login"><i class="fas fa-seedling"></i> Farmer Login</a></li>
+            <li><a href="/customers/login"><i class="fas fa-shopping-basket"></i> Customer Login</a></li>
+        </ul>
+    </nav>
+    <!-- Language Selector Modal -->
+<!-- Floating Translate Button (Optional) -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
+    <div id="google_translate_element"></div>
+  </div>
+  
+
+    <header class="hero">
+        <div class="hero-text">
+            <h2>Fresh From the Farms, Straight to Your Home 🍎</h2>
+            <p>Empowering farmers and providing customers with fresh, organic produce.</p>
+            <div class="buttons">
+                <a href="/farmers/register" class="btn btn-farmer">👨‍🌾 Farmer Registration</a>
+                <a href="/customers/register" class="btn btn-customer">🛍️ Customer Registration</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="products">
+        <h2>🌽 Freshly Harvested Products</h2>
+        <% if (products.length === 0) { %>
+            <p class="no-products">No products available. Check back soon!</p>
+        <% } else { %>
+            <div class="product-list">
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img src="<%= product.image_url %>" alt="<%= product.name %>" onerror="this.onerror=null; this.src='/images/vegetables.jpg';">
+                        <h3><%= product.name %></h3>
+                        <p>Price: ₹<%= product.price %></p>
+                        <p>Farmer: <%= product.farmer_id %></p>
+                        <a href="/product/<%= product.id %>" class="buy-btn">Buy Now</a>
+
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+
+    <footer>
+        <p>🌱 Supporting Local Farmers | © 2025 Farmer-to-Customer Marketplace. All Rights Reserved.</p>
+    </footer>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages: 'en,hi,mr', // Add more language codes if needed
+              layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            },
+            'google_translate_element'
+          );
+        }
+      </script>
+      
+      <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      
+      <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi,mr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+          }, 'google_translate_element');
+        }
+      </script>
+      
+      <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

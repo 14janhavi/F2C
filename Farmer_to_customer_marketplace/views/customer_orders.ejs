@@ -1,0 +1,47 @@
+<!-- Google Translate Dropdown -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+  <div id="google_translate_element"></div>
+</div>
+
+<h2>My Recent Orders</h2>
+
+<% if (orders.length === 0) { %>
+  <p>No recent orders.</p>
+<% } else { %>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Product</th>
+      <th>Farmer</th>
+      <th>Quantity</th>
+      <th>Total Price</th>
+      <th>Status</th>
+      <th>Payment</th>
+      <th>Action</th>
+    </tr>
+    <% orders.forEach(order => { %>
+      <tr>
+        <td><%= order.product_name %></td>
+        <td><%= order.farmer_name %></td>
+        <td><%= order.quantity %></td>
+        <td>₹<%= order.total_price %></td>
+        <td><%= order.status %></td>
+        <td><%= order.payment_status %></td>
+        <td><a href="/orders/<%= order.id %>"><button>View</button></a></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<br>
+<a href="/customers/dashboard"><button>← Back to Dashboard</button></a>
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,hi,mr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>

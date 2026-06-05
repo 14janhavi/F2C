@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <!-- ✅ Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .product-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .product-img {
+      height: 150px;
+      object-fit: cover;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Translate Dropdown -->
+  <div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+    <div id="google_translate_element"></div>
+  </div>
+
+  <div class="container mt-5">
+    <h1 class="mb-4">Available Products</h1>
+
+    <!-- Search + Sort + Category Form -->
+    <form method="GET" action="/products" class="mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" class="form-control" name="search" placeholder="Search products" value="<%= search || '' %>">
+        </div>
+        <div class="col-md-3">
+          <select name="sort" class="form-select" onchange="this.form.submit()">
+            <option value="">-- Sort By --</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+            <option value="name_asc" <%= sort === 'name_asc' ? 'selected' : '' %>>Name: A–Z</option>
+            <option value="name_desc" <%= sort === 'name_desc' ? 'selected' : '' %>>Name: Z–A</option>
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest (by ID)</option>
+            <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest (by ID)</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <!-- Category Filter -->
+    <div class="mb-4">
+      <form method="GET" action="/products" class="d-flex flex-wrap gap-2">
+        <input type="hidden" name="search" value="<%= search || '' %>">
+        <input type="hidden" name="sort" value="<%= sort || '' %>">
+        
+        <button type="submit" name="category" value="All" class="btn <%= category === 'All' ? 'btn-primary' : 'btn-outline-secondary' %>">All</button>
+        <button type="submit" name="category" value="Grain" class="btn <%= category === 'Grain' ? 'btn-primary' : 'btn-outline-primary' %>">Grain</button>
+        <button type="submit" name="category" value="Vegetable" class="btn <%= category === 'Vegetable' ? 'btn-primary' : 'btn-outline-success' %>">Vegetable</button>
+        <button type="submit" name="category" value="Fruit" class="btn <%= category === 'Fruit' ? 'btn-primary' : 'btn-outline-warning' %>">Fruit</button>
+      </form>
+    </div>
+
+    <!-- Product List -->
+    <div class="row" id="product-list">
+      <% products.forEach((product, index) => { %>
+        <div class="col-md-4 mb-4">
+          <div class="product-card">
+            <h3><%= product.name %></h3>
+            <p class="text-muted"><%= product.category %></p>
+            <p>Price: ₹<%= product.price %></p>
+
+            <% if (product.image_url) { %>
+              <img src="<%= product.image_url %>" alt="Product Image" class="product-img mb-3">
+            <% } else if (product.image) { %>
+              <img src="<%= product.image %>" alt="Product Image" class="product-img mb-3">
+            <% } else { %>
+              <div class="bg-light d-flex justify-content-center align-items-center mb-3" style="height: 150px;">
+                <em>No image available</em>
+              </div>
+            <% } %>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary add-to-cart" data-product-id="<%= product.id %>">Add to Cart</button>
+              <a href="/products/<%= product.id %>" class="btn btn-outline-secondary">View Details</a>
+              <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#productModal<%= index %>">
+                Quick View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="productModal<%= index %>" tabindex="-1" aria-labelledby="productModalLabel<%= index %>" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="productModalLabel<%= index %>"><%= product.name %></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <% if (product.image_url) { %>
+                      <img src="<%= product.image_url %>" class="img-fluid rounded" />
+                    <% } else if (product.image) { %>
+                      <img src="<%= product.image %>" class="img-fluid rounded" />
+                    <% } else { %>
+                      <div class="bg-light d-flex justify-content-center align-items-center" style="height: 200px;">
+                        <em>No image available</em>
+                      </div>
+                    <% } %>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>Category:</strong> <%= product.category %></p>
+                    <p><strong>Description:</strong> <%= product.description || 'No description available' %></p>
+                    <p><strong>Stock:</strong> <%= product.stock || 'N/A' %> units</p>
+                    <p><strong>Delivery Estimate:</strong> <%= product.deliveryTime || '2–5 days' %></p>
+                    <p><strong>Price:</strong> ₹<%= product.price %></p>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-primary add-to-cart" data-product-id="<%= product.id %>">Add to Cart</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- View Cart Button -->
+    <div class="text-end mb-4">
+      <a href="/products/cart" class="btn btn-success">
+        🛒 View Cart
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Add to Cart Script -->
+  <script>
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", async (e) => {
+        const productId = e.target.dataset.productId;
+        const quantity = 1;
+
+        const response = await fetch("/products/add-to-cart", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ productId, quantity }),
+        });
+
+        if (response.ok) {
+          alert("✅ Product added to cart!");
+        } else {
+          alert("❌ Error adding to cart.");
+        }
+      });
+    });
+  </script>
+
+  <!-- ✅ Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Dashboard | FarmFresh</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4e73df;
+      --primary-light: #7e9eff;
+      --secondary: #1cc88a;
+      --dark: #5a5c69;
+      --light: #f8f9fc;
+      --danger: #e74a3b;
+      --warning: #f6c23e;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --border-radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7ff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* === Glassmorphism Navbar === */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .navbar h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 5px 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-left: 5px;
+    }
+
+    /* === Floating Translate Button === */
+    .translate-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: white;
+      border-radius: 50px;
+      box-shadow: var(--shadow);
+      padding: 8px 15px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .translate-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      background: var(--primary);
+      color: white;
+    }
+
+    /* === Dashboard Container === */
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* === Welcome Section === */
+    .welcome-section {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .welcome-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: 30px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .info-card i {
+      font-size: 1.5rem;
+    }
+
+    /* === Tip Box === */
+    .tip-box {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    #daily-tip {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* === Search and Sort Section === */
+    .search-sort-container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 1px solid #e0e0e0;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      background-color: #f8f9fa;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+      background-color: white;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #adb5bd;
+    }
+
+    .sort-box {
+      min-width: 200px;
+    }
+
+    .sort-box select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      background-color: #f8f9fa;
+      cursor: pointer;
+      transition: var(--transition);
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 15px;
+    }
+
+    .sort-box select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+      background-color: white;
+    }
+
+    .search-btn {
+      padding: 12px 25px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* === Action Buttons === */
+    .buttons-area {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .action-btn {
+      background: white;
+      border: none;
+      padding: 15px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .action-btn i {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .action-btn span {
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .cart-btn {
+      position: relative;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    /* === Product Grid === */
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--dark);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--secondary);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .product-content {
+      padding: 15px;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .product-delivery {
+      font-size: 0.85rem;
+      color: #777;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+
+    .product-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .product-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    /* === Floating Action Button === */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 100;
+      border: none;
+    }
+
+    .fab:hover {
+      transform: translateY(-5px) scale(1.1);
+      background: var(--primary-light);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    /* === Responsive Design === */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+      }
+
+      .nav-links {
+        margin-top: 15px;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .welcome-section h3 {
+        font-size: 1.5rem;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons-area {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .search-sort-container {
+        flex-direction: column;
+      }
+      
+      .search-box, .sort-box {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .buttons-area {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .translate-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === Glassmorphism Navbar === -->
+  <nav class="navbar">
+    <h2><i class="fas fa-shopping-basket"></i> FarmFresh</h2>
+    <div class="nav-links">
+      <a href="/customers/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="/products"><i class="fas fa-store"></i> Browse</a>
+      <a href="/customers/orders"><i class="fas fa-clipboard-list"></i> Orders</a>
+      <a href="/products/cart"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count"><%= cartItemCount %></span></a>
+      <a href="/customers/profile"><i class="fas fa-user"></i> Profile</a>
+      <a href="/customers/contact"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="/customers/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <!-- === Floating Translate Button === -->
+  <button class="translate-btn" onclick="document.getElementById('google_translate_element').style.display='block'">
+    <i class="fas fa-language"></i> Translate
+  </button>
+  <div id="google_translate_element" style="display: none; position: fixed; top: 70px; right: 20px; z-index: 9999; background: white; padding: 10px; border-radius: 10px; box-shadow: var(--shadow);"></div>
+
+  <!-- === Dashboard Container === -->
+  <div class="dashboard-container">
+
+    <!-- === Welcome Section === -->
+    <section class="welcome-section">
+      <div class="welcome-content">
+        <h3><i class="fas fa-hand-wave"></i> Hello, <%= customer.name %>!</h3>
+        <p>Welcome back to your FarmFresh dashboard</p>
+        
+        <div class="info-grid">
+          <div class="info-card">
+            <i class="fas fa-calendar-day"></i>
+            <div>
+              <p>Today is</p>
+              <strong><%= new Date().toLocaleDateString() %></strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-clock"></i>
+            <div>
+              <p>Current Time</p>
+              <strong id="current-time"></strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-shopping-cart"></i>
+            <div>
+              <p>Items in Cart</p>
+              <strong><%= cartItemCount %></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Tip Box === -->
+    <div class="tip-box">
+      <div id="daily-tip">
+        <i class="fas fa-lightbulb"></i>
+        <span id="tip-text"></span>
+      </div>
+    </div>
+
+    <!-- === Search and Sort Section === -->
+    <form method="GET" action="/products" class="search-sort-container">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" name="search" placeholder="Search products..." value="<%= search || '' %>" />
+      </div>
+      <div class="sort-box">
+        <select name="sort" onchange="this.form.submit()">
+          <option value="">-- Sort By --</option>
+          <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+          <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+          <option value="name_asc" <%= sort === 'name_asc' ? 'selected' : '' %>>Name: A–Z</option>
+          <option value="name_desc" <%= sort === 'name_desc' ? 'selected' : '' %>>Name: Z–A</option>
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+          <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest</option>
+        </select>
+      </div>
+      <button type="submit" class="search-btn">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </form>
+
+    <!-- === Action Buttons === -->
+    <div class="buttons-area">
+      <a href="/customers/orders" class="action-btn">
+        <i class="fas fa-clipboard-list"></i>
+        <span>My Orders</span>
+      </a>
+      <a href="/products/cart" class="action-btn cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>My Cart</span>
+        <span class="cart-badge"><%= cartItemCount %></span>
+      </a>
+      <a href="/customers/profile" class="action-btn">
+        <i class="fas fa-user-cog"></i>
+        <span>My Profile</span>
+      </a>
+      <a href="/invoice/latest" target="_blank" class="action-btn">
+  <i class="fas fa-file-invoice-dollar"></i>
+  <span>Latest Invoice</span>
+</a>
+
+<a href="/track-orders" target="_blank" class="action-btn">
+  <i class="fas fa-truck"></i>
+  <span>Track Order</span>
+</a>
+      <a href="/products" target="_blank" class="action-btn">
+        <i class="fas fa-store"></i>
+        <span>Browse Products</span>
+      </a>
+    </div>
+
+    <!-- === Product Listing === -->
+    <h2 class="section-title"><i class="fas fa-apple-alt"></i> Fresh Products</h2>
+    <div class="product-grid">
+      <% if (products.length > 0) { %>
+        <% products.forEach(product => { %>
+          <div class="product-card">
+            <% if (product.deliveryTime.includes('Fast')) { %>
+              <span class="product-badge">Express</span>
+            <% } %>
+            <img src="<%= product.image_url || '/images/default.png' %>" alt="<%= product.name %>" class="product-img" />
+            <div class="product-content">
+              <h3 class="product-title"><%= product.name %></h3>
+              <p class="product-price">₹<%= product.price %></p>
+              <p class="product-delivery">
+                <i class="fas fa-shipping-fast"></i> <%= product.deliveryTime %>
+              </p>
+              <a href="/products/<%= product.id %>">
+                <button class="product-btn">
+                  <i class="fas fa-eye"></i> View Details
+                </button>
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="empty-state">
+          <i class="fas fa-box-open"></i>
+          <h3>No Products Available</h3>
+          <p>Check back later for fresh arrivals!</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- === Floating Action Button === -->
+  <button class="fab" title="Quick Actions">
+    <i class="fas fa-bolt"></i>
+  </button>
+
+  <!-- === JAVASCRIPT === -->
+  <script>
+    // Daily Tips
+    const tips = [
+      "🌱 Order before 10AM for same-day delivery on select items!",
+      "🛒 Pro Tip: Save your favorites for quick reordering later.",
+      "📱 Download our mobile app for exclusive mobile-only deals!",
+      "💧 Freshness Guarantee: Not satisfied? We'll replace it for free.",
+      "🌟 New! Try our seasonal specials - limited time only!"
+    ];
+    
+    document.getElementById('tip-text').textContent = tips[Math.floor(Math.random() * tips.length)];
+
+    // Update current time
+    function updateTime() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('current-time').textContent = timeString;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Google Translate
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+      }, 'google_translate_element');
+    }
+
+    // FAB click handler
+    document.querySelector('.fab').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+  
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

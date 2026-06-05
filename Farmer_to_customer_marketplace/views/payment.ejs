@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Payment | FarmFresh</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --farm-green: #388e3c;
+      --farm-light-green: #e8f5e9;
+      --farm-dark-green: #2e7d32;
+      --farm-yellow: #fbc02d;
+      --farm-brown: #5d4037;
+      --farm-cream: #fffdf7;
+    }
+    
+    body {
+      background-color: var(--farm-cream);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+    
+    .payment-container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .page-header {
+      color: var(--farm-dark-green);
+      border-bottom: 3px solid var(--farm-yellow);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+    }
+    
+    .page-header i {
+      margin-right: 15px;
+      font-size: 1.8rem;
+      color: var(--farm-green);
+    }
+    
+    .delivery-options {
+      margin-bottom: 30px;
+    }
+    
+    .delivery-card {
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    
+    .delivery-card:hover {
+      border-color: var(--farm-green);
+      transform: translateY(-3px);
+    }
+    
+    .delivery-card.selected {
+      border: 2px solid var(--farm-green);
+      background-color: var(--farm-light-green);
+    }
+    
+    .delivery-card input {
+      margin-right: 15px;
+    }
+    
+    .delivery-icon {
+      font-size: 1.5rem;
+      margin-right: 15px;
+      color: var(--farm-green);
+    }
+    
+    .delivery-title {
+      font-weight: 600;
+      color: var(--farm-dark-green);
+    }
+    
+    .delivery-desc {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .address-section {
+      background-color: var(--farm-light-green);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 1px dashed var(--farm-green);
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: var(--farm-dark-green);
+      margin-top: 10px;
+    }
+    
+    .form-control {
+      border-radius: 8px;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+    }
+    
+    .form-control:focus {
+      border-color: var(--farm-green);
+      box-shadow: 0 0 0 0.25rem rgba(56, 142, 60, 0.25);
+    }
+    
+    .pay-btn {
+      background-color: var(--farm-green);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .pay-btn:hover {
+      background-color: var(--farm-dark-green);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .pay-btn i {
+      transition: transform 0.3s;
+    }
+    
+    .pay-btn:hover i {
+      transform: translateX(3px);
+    }
+    
+    .amount-summary {
+      background-color: var(--farm-light-green);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+    
+    .amount-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .total-amount {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--farm-dark-green);
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .payment-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Translate Dropdown -->
+  <div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+    <div id="google_translate_element"></div>
+  </div>
+
+  <div class="container py-4">
+    <div class="payment-container">
+      <h1 class="page-header">
+        <i class="fas fa-seedling"></i> Complete Your FarmFresh Order
+      </h1>
+      
+      <div class="delivery-options">
+        <h3><i class="fas fa-truck me-2"></i> Delivery Method</h3>
+        
+        <div class="delivery-card selected" onclick="selectDelivery('standard')">
+          <input type="radio" name="delivery" value="standard" checked>
+          <i class="fas fa-truck delivery-icon"></i>
+          <div>
+            <div class="delivery-title">Standard Delivery</div>
+            <div class="delivery-desc">3-5 business days - Free</div>
+          </div>
+        </div>
+        
+        <div class="delivery-card" onclick="selectDelivery('express')">
+          <input type="radio" name="delivery" value="express">
+          <i class="fas fa-bolt delivery-icon"></i>
+          <div>
+            <div class="delivery-title">Express Delivery</div>
+            <div class="delivery-desc">1-2 business days - ₹50</div>
+          </div>
+        </div>
+        
+        <div class="delivery-card" onclick="selectDelivery('pickup')">
+          <input type="radio" name="delivery" value="pickup">
+          <i class="fas fa-store delivery-icon"></i>
+          <div>
+            <div class="delivery-title">Farm Pickup</div>
+            <div class="delivery-desc">Collect from our farm - Free</div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="addressFields" class="address-section">
+        <h4><i class="fas fa-map-marker-alt me-2"></i> Delivery Address</h4>
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Street Address</label>
+          <input type="text" class="form-control" id="address" placeholder="House/Flat number, Street" required>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="city" class="form-label">City</label>
+            <input type="text" class="form-control" id="city" placeholder="Enter your city" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="pincode" class="form-label">Pincode</label>
+            <input type="text" class="form-control" id="pincode" placeholder="6-digit pincode" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="phone" placeholder="10-digit mobile number" required>
+        </div>
+      </div>
+      
+      <div class="amount-summary">
+        <h4><i class="fas fa-receipt me-2"></i> Order Summary</h4>
+        <div class="amount-row">
+          <span>Subtotal:</span>
+          <span>₹<span id="baseAmount"><%= amount %></span></span>
+        </div>
+        <div class="amount-row">
+          <span>Delivery:</span>
+          <span>₹<span id="deliveryAmount">0</span></span>
+        </div>
+        <div class="amount-row total-amount">
+          <span>Total Amount:</span>
+          <span>₹<span id="totalAmount"><%= amount %></span></span>
+        </div>
+      </div>
+      
+      <button id="payBtn" class="pay-btn">
+        <i class="fas fa-lock"></i> Pay Securely
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Declare EJS variables as plain JS variables using JSON.parse
+const baseAmount = Number('<%= amount %>'); // Base amount from server
+const razorpayKeyId = "<%= razorpayKeyId %>";
+
+    let deliveryCharge = 0;
+
+    // Update delivery charge and UI
+    function selectDelivery(method) {
+
+  document.querySelectorAll('.delivery-card').forEach(card => {
+    card.classList.remove('selected');
+  });
+
+  const selected = document.querySelector(`input[value="${method}"]`);
+  selected.closest(".delivery-card").classList.add('selected');
+
+  if (method === "express") {
+    deliveryCharge = 50;
+    document.getElementById("addressFields").style.display = "block";
+  }
+  else if (method === "pickup") {
+    deliveryCharge = 0;
+    document.getElementById("addressFields").style.display = "none";
+  }
+  else {
+    deliveryCharge = 0;
+    document.getElementById("addressFields").style.display = "block";
+  }
+
+  const total = baseAmount + deliveryCharge;
+
+  document.getElementById("deliveryAmount").textContent = deliveryCharge;
+  document.getElementById("totalAmount").textContent = total;
+}
+    // Initialize delivery selection
+    window.onload = () => {
+  document.getElementById("deliveryAmount").textContent = 0;
+  document.getElementById("totalAmount").textContent = baseAmount;
+};
+
+    document.getElementById("payBtn").addEventListener("click", async function () {
+      try {
+       const totalAmount = Number(baseAmount) + Number(deliveryCharge);
+
+        // Validate address fields if needed
+        if (document.querySelector('input[name="delivery"]:checked').value !== "pickup") {
+          const requiredFields = ['name', 'address', 'city', 'pincode', 'phone'];
+          for (const fieldId of requiredFields) {
+            if (!document.getElementById(fieldId).value.trim()) {
+              alert(`Please fill in your ${fieldId.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
+              document.getElementById(fieldId).focus();
+              return;
+            }
+          }
+        }
+
+        const orderRes = await fetch("/api/payment/create-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ 
+            amount: totalAmount * 100, // Razorpay expects amount in paise
+            currency: "INR",
+            delivery_method: document.querySelector('input[name="delivery"]:checked').value,
+            address: document.querySelector('input[name="delivery"]:checked').value !== "pickup" ? {
+              name: document.getElementById("name").value,
+              address: document.getElementById("address").value,
+              city: document.getElementById("city").value,
+              pincode: document.getElementById("pincode").value,
+              phone: document.getElementById("phone").value
+            } : null
+          })
+        });
+
+        const data = await orderRes.json();
+
+        const options = {
+          key: razorpayKeyId,
+          amount: data.order.amount,
+          currency: data.order.currency,
+          name: "FarmFresh",
+          description: "Payment for farm-fresh products",
+          order_id: data.order.id,
+          image: "/images/logo.png",
+          handler: async function (response) {
+            const verifyRes = await fetch("/api/payment/verify-payment", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+  razorpay_order_id: response.razorpay_order_id,
+  razorpay_payment_id: response.razorpay_payment_id,
+  razorpay_signature: response.razorpay_signature,
+  delivery_method: document.querySelector('input[name="delivery"]:checked').value
+})
+            });
+
+            const verifyData = await verifyRes.json();
+            if (verifyData.success) {
+              window.location.href = "/api/payment/thank-you";
+            } else {
+              alert("Payment verification failed. Please contact support.");
+            }
+          },
+          theme: {
+            color: "#388e3c"
+          },
+          modal: {
+            ondismiss: function() {
+              console.log("Payment cancelled");
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+
+      } catch (err) {
+        console.error("Payment error:", err);
+        alert("An error occurred during payment. Please try again.");
+      }
+    });
+
+    // Set up click handlers for delivery cards
+    document.querySelectorAll('.delivery-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const radio = this.querySelector('input[type="radio"]');
+        radio.checked = true;
+        selectDelivery(radio.value);
+      });
+    });
+  </script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

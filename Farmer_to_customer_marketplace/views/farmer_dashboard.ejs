@@ -1,0 +1,19 @@
+<!-- Google Translate Dropdown -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+    <div id="google_translate_element"></div>
+  </div>
+  
+<h2>Welcome <%= farmer.name %></h2>
+<a href="/products/add">Add Product</a>
+<a href="/products">View Products</a>
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,hi,mr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>

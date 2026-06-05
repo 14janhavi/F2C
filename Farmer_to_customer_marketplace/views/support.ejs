@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Support | FarmConnect</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f6f5;
+margin:0;
+padding:0;
+}
+
+.container{
+width:900px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#2e7d32;
+margin-bottom:20px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:5px;
+font-weight:600;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2e7d32;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:left;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+.status{
+padding:4px 10px;
+border-radius:10px;
+font-size:13px;
+}
+
+.open{
+background:#ffe0b2;
+color:#e65100;
+}
+
+.resolved{
+background:#c8e6c9;
+color:#2e7d32;
+}
+
+.back{
+display:inline-block;
+margin-top:20px;
+text-decoration:none;
+color:#555;
+}
+
+.back:hover{
+color:#2e7d32;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1><i class="fas fa-headset"></i> Support & Help</h1>
+
+<form id="supportForm">
+
+<div class="form-group">
+<label>Subject</label>
+<input type="text" id="subject" name="subject" required>
+</div>
+
+<div class="form-group">
+<label>Describe your issue</label>
+<textarea id="message" name="message" required></textarea>
+</div>
+
+<button type="submit">
+<i class="fas fa-paper-plane"></i> Submit Request
+</button>
+
+</form>
+
+
+<h2 style="margin-top:40px;">Your Support Tickets</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Subject</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="ticketTable">
+</tbody>
+
+</table>
+
+<a href="/farmers/dashboard" class="back">
+<i class="fas fa-arrow-left"></i> Back to Dashboard
+</a>
+
+</div>
+
+
+<script>
+
+// Submit ticket
+
+document.getElementById("supportForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const subject=document.getElementById("subject").value;
+const message=document.getElementById("message").value;
+
+fetch("/support/submit",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+subject:subject,
+message:message
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+if(data.success){
+
+alert("Support ticket submitted successfully");
+
+location.reload();
+
+}else{
+
+alert("Error: "+data.message);
+
+}
+
+})
+.catch(err=>{
+console.error(err);
+alert("Server error occurred");
+});
+
+});
+
+
+// Load tickets
+
+fetch("/support/my-tickets")
+.then(res=>res.json())
+.then(data=>{
+
+const table=document.getElementById("ticketTable");
+
+if(data.length===0){
+
+table.innerHTML="<tr><td colspan='4'>No support tickets yet</td></tr>";
+return;
+
+}
+
+data.forEach(ticket=>{
+
+const row=`
+<tr>
+<td>#${ticket.id}</td>
+<td>${ticket.subject}</td>
+<td><span class="status ${ticket.status}">${ticket.status}</span></td>
+<td>${new Date(ticket.created_at).toLocaleDateString()}</td>
+</tr>
+`;
+
+table.innerHTML+=row;
+
+});
+
+})
+.catch(err=>{
+console.error(err);
+});
+
+</script>
+
+</body>
+</html>

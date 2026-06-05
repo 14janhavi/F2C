@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking | FarmConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #388E3C;
+            --light-green: #C8E6C9;
+            --earth-brown: #8D6E63;
+            --light-brown: #D7CCC8;
+            --text-dark: #2E2E2E;
+            --text-light: #666;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --warning-orange: #fd7e14;
+            --error-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-green);
+            padding: 40px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-family: 'Roboto Slab', serif;
+            color: var(--dark-green);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .order-card {
+            background: var(--white);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-green);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: var(--dark-green);
+            font-size: 1.1rem;
+        }
+
+        .order-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 3px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .customer-name {
+            font-weight: 600;
+        }
+
+        .product-name {
+            color: var(--dark-green);
+            font-weight: 500;
+        }
+
+        .quantity {
+            font-weight: 600;
+        }
+
+        .price {
+            color: var(--dark-green);
+            font-weight: 600;
+        }
+
+        .status-btn {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .status-btn:hover {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.3);
+        }
+
+        .status-btn i {
+            font-size: 0.9rem;
+        }
+
+        .timeline-container {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--light-green);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--light-green);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+        .dot {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background-color: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .step.active .dot {
+            background-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+        }
+
+        .step.completed .dot {
+            background-color: var(--primary-green);
+        }
+
+        .step.completed .dot::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .step.active .step-label {
+            color: var(--dark-green);
+            font-weight: 500;
+        }
+
+        .step.completed .step-label {
+            color: var(--dark-green);
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-light);
+        }
+
+        .no-orders i {
+            font-size: 3rem;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+
+        #google_translate_element {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 9999;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 30px;
+            }
+            
+            .timeline::before {
+                height: 100%;
+                width: 3px;
+                left: 14px;
+                top: 0;
+            }
+            
+            .step {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                text-align: left;
+                width: auto;
+            }
+            
+            .dot {
+                margin: 0;
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Translate Dropdown -->
+    <div id="google_translate_element"></div>
+  
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-truck"></i> Order Tracking
+            </h1>
+            <p class="page-subtitle">Track the status of your product deliveries</p>
+        </div>
+
+        <% if (orders.length === 0) { %>
+            <div class="no-orders">
+                <i class="fas fa-box-open"></i>
+                <p>No orders to display. Your orders will appear here when customers purchase your products.</p>
+            </div>
+        <% } else { %>
+            <% orders.forEach(order => { 
+                const statusSteps = {
+                    'Placed': 1,
+                    'Processing': 2,
+                    'Out for delivery': 3,
+                    'Delivered': 4
+                };
+                const currentStep = statusSteps[order.delivery_status] || 1;
+            %>
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-id">Order #<%= order.id %></div>
+                        <div class="order-date">Placed on <%= new Date(order.created_at).toLocaleDateString() %></div>
+                    </div>
+
+                    <div class="order-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Customer</div>
+                            <div class="detail-value customer-name"><%= order.customer_name || 'Customer ' + order.customer_id %></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Product</div>
+                            <div class="detail-value product-name"><%= order.product_name || 'Product ' + order.product_id %></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Quantity</div>
+                            <div class="detail-value quantity"><%= order.quantity %> kg</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Total Amount</div>
+                            <div class="detail-value price">₹<%= parseFloat(order.total_price).toFixed(2) %></div>
+                        </div>
+                    </div>
+
+                    <button class="status-btn" onclick="toggleStatus('<%= order.id %>')">
+                        <i class="fas fa-shipping-fast"></i> Track Delivery
+                    </button>
+
+                    <div id="status-<%= order.id %>" class="hidden">
+                        <div class="timeline-container">
+                            <h4 style="color: var(--dark-green); margin-bottom: 15px;">Delivery Progress</h4>
+                            <div class="timeline">
+                                <div class="step <%= currentStep >= 1 ? 'completed' : '' %> <%= currentStep === 1 ? 'active' : '' %>">
+                                    <div class="dot">1</div>
+                                    <div class="step-label">Order Placed</div>
+                                </div>
+                                <div class="step <%= currentStep >= 2 ? 'completed' : '' %> <%= currentStep === 2 ? 'active' : '' %>">
+                                    <div class="dot">2</div>
+                                    <div class="step-label">Processing</div>
+                                </div>
+                                <div class="step <%= currentStep >= 3 ? 'completed' : '' %> <%= currentStep === 3 ? 'active' : '' %>">
+                                    <div class="dot">3</div>
+                                    <div class="step-label">Out for Delivery</div>
+                                </div>
+                                <div class="step <%= currentStep >= 4 ? 'completed' : '' %> <%= currentStep === 4 ? 'active' : '' %>">
+                                    <div class="dot">4</div>
+                                    <div class="step-label">Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+
+    <script>
+        function toggleStatus(orderId) {
+            const el = document.getElementById(`status-${orderId}`);
+            const btn = document.querySelector(`#status-${orderId}`).previousElementSibling;
+            
+            el.classList.toggle('hidden');
+            
+            if (el.classList.contains('hidden')) {
+                btn.innerHTML = '<i class="fas fa-shipping-fast"></i> Track Delivery';
+            } else {
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Status';
+            }
+        }
+    </script>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

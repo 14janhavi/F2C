@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | FarmFresh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4CAF50;
+      --primary-dark: #388E3C;
+      --secondary: #FFC107;
+      --light: #f5f5f5;
+      --dark: #333;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      color: var(--dark);
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .profile-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 20px;
+    }
+    
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    }
+    
+    .profile-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--dark);
+    }
+    
+    .member-since {
+      color: #777;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    
+    .profile-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .detail-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      border-left: 4px solid var(--primary);
+    }
+    
+    .detail-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .detail-title {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .detail-value {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+    
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background: rgba(76, 175, 80, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .icon {
+      margin-right: 8px;
+      font-size: 16px;
+    }
+    
+    /* Google Translate Widget */
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+    
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+      background: white;
+      padding: 5px;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        margin: 15px;
+        padding: 20px;
+      }
+      
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .profile-avatar {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .action-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Translate Dropdown -->
+  <div id="google_translate_element"></div>
+  
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <%= customer.name.charAt(0).toUpperCase() %>
+      </div>
+      <div>
+        <h1 class="profile-title"><%= customer.name %></h1>
+        <p class="member-since">Member since <%= new Date(customer.member_since).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+      </div>
+    </div>
+    
+    <div class="profile-details">
+      <div class="detail-card">
+        <div class="detail-title">
+          <i class="fas fa-envelope icon"></i> Email Address
+        </div>
+        <div class="detail-value"><%= customer.email %></div>
+      </div>
+      
+      <div class="detail-card">
+        <div class="detail-title">
+          <i class="fas fa-phone icon"></i> Phone Number
+        </div>
+        <div class="detail-value"><%= customer.phone || 'Not provided' %></div>
+      </div>
+      
+      <div class="detail-card">
+        <div class="detail-title">
+          <i class="fas fa-map-marker-alt icon"></i> Delivery Address
+        </div>
+        <div class="detail-value"><%= customer.address || 'Not provided' %></div>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <a href="/customers/profile/edit" class="btn btn-primary">
+        <i class="fas fa-edit icon"></i> Edit Profile
+      </a>
+      <a href="/customers/dashboard" class="btn btn-outline">
+        <i class="fas fa-arrow-left icon"></i> Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+      
+      // Customize the Google Translate dropdown
+      const select = document.querySelector('.goog-te-combo');
+      if (select) {
+        select.style.padding = '8px 12px';
+        select.style.borderRadius = '4px';
+        select.style.border = '1px solid #ddd';
+        select.style.backgroundColor = '#f9f9f9';
+      }
+    }
+  </script>
+  
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <script>
+    // Add animation to detail cards on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.detail-card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('animate__animated', 'animate__fadeInUp');
+      });
+    });
+  </script>
+</body>
+</html>

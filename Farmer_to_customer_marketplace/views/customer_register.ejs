@@ -1,0 +1,421 @@
+<!-- Google Translate Dropdown -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+  <div id="google_translate_element"></div>
+</div>
+
+<div class="customer-registration-container">
+  <div class="registration-header">
+    <div class="header-content">
+      <img src="https://cdn-icons-png.flaticon.com/512/891/891399.png" alt="Fresh Produce" class="header-icon">
+      <h1>Join Our Farm Fresh Community</h1>
+      <p>Register to buy fresh produce directly from local farmers</p>
+    </div>
+    <div class="header-decoration">
+      <div class="veg-decoration">
+        <img src="https://cdn-icons-png.flaticon.com/512/2329/2329865.png" alt="Tomato">
+        <img src="https://cdn-icons-png.flaticon.com/512/1147/1147805.png" alt="Carrot">
+        <img src="https://cdn-icons-png.flaticon.com/512/3082/3082016.png" alt="Eggplant">
+      </div>
+    </div>
+  </div>
+
+  <div class="registration-form-container">
+    <form action="/customers/register" method="POST" class="customer-registration-form">
+      <div class="form-group">
+        <div class="input-with-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" name="name" placeholder="Your Full Name" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <div class="input-with-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <div class="input-with-icon">
+          <i class="fas fa-phone-alt"></i>
+          <input type="text" name="phone" placeholder="Mobile Number" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Create Password" required>
+        </div>
+        <div class="password-hint">Use 8+ characters with mix of letters and numbers</div>
+      </div>
+      
+      <div class="form-group">
+        <div class="input-with-icon">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" name="address" placeholder="Delivery Address" required>
+        </div>
+      </div>
+      
+      <div class="form-footer">
+        <button type="submit" class="register-btn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+        
+        <div class="login-prompt">
+          Already part of our farm-to-table community? 
+          <a href="/customers/login" class="login-link">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </a>
+        </div>
+      </div>
+    </form>
+    
+    <div class="benefits-section">
+      <h3>Why Register With Us?</h3>
+      <ul class="benefits-list">
+        <li>
+          <i class="fas fa-seedling benefit-icon"></i>
+          <span>Access to fresh, organic produce</span>
+        </li>
+        <li>
+          <i class="fas fa-rupee-sign benefit-icon"></i>
+          <span>Fair prices direct from farmers</span>
+        </li>
+        <li>
+          <i class="fas fa-truck benefit-icon"></i>
+          <span>Fast doorstep delivery</span>
+        </li>
+        <li>
+          <i class="fas fa-percentage benefit-icon"></i>
+          <span>Exclusive member discounts</span>
+        </li>
+        <li>
+          <i class="fas fa-heart benefit-icon"></i>
+          <span>Support local farming communities</span>
+        </li>
+      </ul>
+      
+      <div class="testimonial">
+        <div class="quote-icon">"</div>
+        <p>I get farm-fresh vegetables at my doorstep every morning. The quality is unmatched by any supermarket!</p>
+        <div class="testimonial-author">- Priya K., Mumbai</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+  :root {
+    --primary-green: #5d9e5f;
+    --dark-green: #3a7d44;
+    --light-green: #d4edda;
+    --fresh-green: #8bc34a;
+    --earth-brown: #8d6e63;
+    --light-brown: #d7ccc8;
+    --text-dark: #2d3436;
+    --text-medium: #636e72;
+    --text-light: #b2bec3;
+    --white: #ffffff;
+    --off-white: #f5f5f5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--off-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  .customer-registration-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .registration-header {
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+    color: var(--white);
+    padding: 30px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .header-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+  }
+
+  .registration-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .registration-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  .header-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  .veg-decoration {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+  }
+
+  .veg-decoration img {
+    width: 100px;
+    height: 100px;
+    margin: 0 10px;
+    filter: brightness(0) invert(1);
+  }
+
+  .registration-form-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 40px;
+  }
+
+  .customer-registration-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .input-with-icon {
+    position: relative;
+  }
+
+  .input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-green);
+    font-size: 18px;
+  }
+
+  .input-with-icon input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background-color: var(--off-white);
+  }
+
+  .input-with-icon input:focus {
+    border-color: var(--primary-green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(93, 158, 95, 0.2);
+    background-color: var(--white);
+  }
+
+  .password-hint {
+    font-size: 0.8rem;
+    color: var(--text-medium);
+    margin-top: 5px;
+    padding-left: 5px;
+  }
+
+  .form-footer {
+    margin-top: 20px;
+  }
+
+  .register-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .register-btn:hover {
+    background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 125, 68, 0.3);
+  }
+
+  .login-prompt {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-medium);
+    font-size: 0.95rem;
+  }
+
+  .login-link {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+
+  .login-link:hover {
+    color: var(--dark-green);
+    text-decoration: underline;
+  }
+
+  .benefits-section {
+    background-color: var(--off-white);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px dashed var(--primary-green);
+  }
+
+  .benefits-section h3 {
+    color: var(--dark-green);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  .benefits-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--fresh-green);
+  }
+
+  .benefits-list {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+
+  .benefits-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .benefit-icon {
+    color: var(--primary-green);
+    font-size: 1.2rem;
+    min-width: 25px;
+  }
+
+  .testimonial {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-green);
+    position: relative;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .quote-icon {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 3rem;
+    color: var(--light-green);
+    font-family: serif;
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .testimonial p {
+    padding: 10px 0 10px 30px;
+    font-style: italic;
+    color: var(--text-medium);
+  }
+
+  .testimonial-author {
+    text-align: right;
+    font-weight: 500;
+    color: var(--primary-green);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .registration-form-container {
+      grid-template-columns: 1fr;
+      padding: 25px;
+    }
+    
+    .registration-header h1 {
+      font-size: 1.8rem;
+    }
+    
+    .veg-decoration {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .registration-header {
+      padding: 25px 20px;
+    }
+    
+    .registration-form-container {
+      padding: 20px;
+      gap: 20px;
+    }
+    
+    .benefits-section {
+      padding: 20px;
+    }
+  }
+</style>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,hi,mr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
